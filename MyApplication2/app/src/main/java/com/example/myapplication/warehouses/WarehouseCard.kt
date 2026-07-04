@@ -18,22 +18,23 @@ import com.example.myapplication.viewmodel.WarehouseViewModel
 @Composable
 fun WarehouseCard(
     warehouse: Warehouse,
-    onWarehouseNameClick: (Warehouse) -> Unit,
+    onNameClick: (Warehouse) -> Unit,
 
     ){
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .clickable{
-                onWarehouseNameClick(warehouse)
-            },
+            .fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            Text(text = warehouse.name)
-
+            Text(
+                text = warehouse.name,
+                modifier = Modifier.clickable {
+                    onNameClick(warehouse)
+                }
+            )
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(

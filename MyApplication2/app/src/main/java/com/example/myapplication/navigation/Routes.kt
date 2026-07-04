@@ -9,4 +9,5 @@ object Routes {
     const val WAREHOUSE_DETAILS = "warehouse_details"
 
     const val ITEM_VIEW = "item_view"
+    const val ADD_ITEM = "add_item"
 }

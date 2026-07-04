@@ -57,6 +57,9 @@ fun WarehouseDetailScreen(
             )
 
             Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
                 onClick = {
                     val updatedWarehouse = warehouse.copy(
                         name = nameText,
@@ -72,6 +75,9 @@ fun WarehouseDetailScreen(
             }
 
             Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
                 onClick = {
                     nameText = warehouse.name
                     capacityText = warehouse.capacity.toString()
@@ -86,7 +92,11 @@ fun WarehouseDetailScreen(
             Text("ID: ${warehouse.id}")
             Text("Capacity: ${warehouse.capacity}")
 
-            Button(onClick = {isEditing = true}){
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                onClick = {isEditing = true}){
                 Text("Edit")
             }
 
@@ -100,7 +110,10 @@ fun WarehouseDetailScreen(
             onAddItemToWarehouse = onAddItemToWarehouse
         )
 
-        Button( onClick = onBackClick) {
+        Button(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),onClick = onBackClick) {
             Text("Back to warehouses")
         }
 

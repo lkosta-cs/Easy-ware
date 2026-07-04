@@ -139,4 +139,23 @@ class WarehouseViewModel : ViewModel(){
         }
     }
 
+    var selectedItem by mutableStateOf<Item?>(null)
+        private set
+
+    fun selectItem(item: Item){
+        selectedItem = item
+    }
+
+    fun updateItemInfo(updatedItem: Item){
+        items = items.map{ item ->
+            if(item.id == updatedItem.id)
+                updatedItem
+            else
+                item
+        }
+
+        selectedItem = updatedItem
+
+    }
+
 }

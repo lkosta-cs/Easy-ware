@@ -1,9 +1,12 @@
 package com.example.myapplication.navigation
 
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.Items.ItemListScreen
 import com.example.myapplication.viewmodel.WarehouseViewModel
 import com.example.myapplication.warehouses.WarehouseDetailScreen
 import com.example.myapplication.warehouses.WarehouseListScreen
@@ -25,8 +28,11 @@ fun WarehouseNavHost(
                     warehouseViewModel.selectWarehouse(warehouse)
                     navController.navigate(Routes.WAREHOUSE_DETAILS)
                 },
-                onViewItemsClick = {
+                onItemsListClick = {
                     navController.navigate(Routes.ITEM_VIEW)
+                },
+                onAddWarehouseClick = {
+                    navController.navigate(Routes.ADD_WAREHOUSE)
                 }
             )
         }
@@ -50,7 +56,20 @@ fun WarehouseNavHost(
 
         }
 
+        composable(Routes.ADD_ITEM) {
+
+        }
+
         composable(Routes.ITEM_VIEW) {
+            ItemListScreen(
+                warehouseViewModel.items,
+                onSaveItemClick = { updatedItem ->
+                    warehouseViewModel.updateItemInfo(updatedItem)
+                },
+                onAddItemClick = {navController.navigate(Routes.ADD_ITEM)},
+//                onDeleteItemClick = {},
+                onBackClick = { navController.popBackStack()}
+            )
 
         }
 
